@@ -1,0 +1,18 @@
+\documentclass[11pt, a4paper]{ctexart}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+
+\begin{document}
+
+\noindent
+\textbf{基于多模态大模型的长视频片段化理解与 RAG 问答系统} \hfill 2023.XX -- 至今 \\
+\textit{核心开发} \hfill 北京邮电大学科研小组
+
+\begin{itemize}[leftmargin=*, parsep=0.1em, itemsep=0.1em]
+    \item \textbf{多模态视频流处理与知识抽取（FFmpeg / Python）：}利用 \texttt{subprocess} 调度 FFmpeg 对视频精细批流切片，运用 Qwen3-Omni 提取画面事件与关键情节，聚合生成全局时间线摘要与结构化 JSON 视频知识库。
+    \item \textbf{高性能生成大模型部署（vLLM / Multi-GPU）：}主导基于 vLLM 引擎的部署开发，熟练配置多显卡张量并行（Tensor Parallel）和细颗粒度定制化采样策略（\texttt{SamplingParams}），针对离在线场景双端解码调优。
+    \item \textbf{检索增强生成（RAG）双规架构重构（Prompt解析）：}设计了离线片段抽象+在线检索合成的架构，通过 Top-K 召回知识库关联片段重组大模型 System Context，大幅降低长视频重新推理带来的上下文瓶颈与算力延迟。
+    \item \textbf{系统级并发控制与 GPU 守护（Threading）：}独立通过 Python \texttt{threading} 库与 \texttt{nvidia-smi} 命令搭建轮询级别硬件守护系统（进程间通信 \texttt{Event} 机制），确保百亿级模型在多任务交替环境的稳定运行与 OOM 防御。
+\end{itemize}
+
+\end{document}
